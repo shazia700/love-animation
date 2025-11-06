@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Animation</title>
+  <style>
+    body {
+      background-color: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #ui .love_word {
+      color: #ea80b0;
+      font-size: 1.4rem;
+      transform: translateY(-100%) rotateZ(-30deg);
+      text-shadow: 0 0 10px #fff;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    #ui .love_horizontal {
+      animation: horizontal 10000ms infinite alternate ease-in-out;
+      animation-delay: calc(var(--i) * -300ms);
+    }
+
+    @keyframes horizontal {
+      0% {
+        transform: translateX(0) rotateZ(-30deg);
+      }
+      100% {
+        transform: translateX(100px) rotateZ(-30deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <span class="love_word love_horizontal" style="--i: 1;">LOVE</span>
+    <span class="love_word love_horizontal" style="--i: 2;">YOU</span>
+    <span class="love_word love_horizontal" style="--i: 3;">FOREVER</span>
+  </div>
+</body>
+</html>
