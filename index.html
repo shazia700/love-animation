@@ -3,49 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Love Animation</title>
+  <title>I Love You Heart Animation</title>
   <style>
     body {
-      background-color: #111;
+      margin: 0;
+      background: black;
+      height: 100vh;
+      overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
-      overflow: hidden;
-      color: white;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    #ui .love_word {
       color: #ea80b0;
-      font-size: 1.4rem;
-      transform: translateY(-100%) rotateZ(-30deg);
-      text-shadow: 0 0 10px #fff;
-      letter-spacing: 2px;
-      white-space: nowrap;
-      display: inline-block;
+      font-family: "Poppins", sans-serif;
     }
 
-    #ui .love_horizontal {
-      animation: horizontal 10000ms infinite alternate ease-in-out;
-      animation-delay: calc(var(--i) * -300ms);
+    .heart {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      transform-style: preserve-3d;
+      animation: rotate 10s linear infinite;
     }
 
-    @keyframes horizontal {
+    @keyframes rotate {
       0% {
-        transform: translateX(0) rotateZ(-30deg);
+        transform: rotateY(0deg);
       }
       100% {
-        transform: translateX(100px) rotateZ(-30deg);
+        transform: rotateY(360deg);
       }
+    }
+
+    .text {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: #ff99cc;
+      font-size: 14px;
+      white-space: nowrap;
+      text-shadow: 0 0 10px #ff99cc;
     }
   </style>
 </head>
 <body>
-  <div id="ui">
-    <span class="love_word love_horizontal" style="--i: 1;">LOVE</span>
-    <span class="love_word love_horizontal" style="--i: 2;">YOU</span>
-    <span class="love_word love_horizontal" style="--i: 3;">FOREVER</span>
-  </div>
+  <div class="heart" id="heart"></div>
+
+  <script>
+    const container = document.getElementById("heart");
+    const text = "I love you 💖 ";
+    const points = 200; // number of text pieces
+    const size = 10; // heart size scale
+
+    for (let i = 0; i < points; i++) {
+      const angle = (i / points) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(angle), 3);
+      const y =
+        13 * Math.cos(angle) -
+        5 * Math.cos(2 * angle) -
+        2 * Math.cos(3 * angle) -
+        Math.cos(4 * angle);
+
+      const span = document.createElement("span");
+      span.className = "text";
+      span.style.transform = `translate3d(${x * size}px, ${-y * size}px, ${
+        (i % 20) * 5
+      }px)`;
+      span.textContent = text;
+      container.appendChild(span);
+    }
+  </script>
 </body>
 </html>
